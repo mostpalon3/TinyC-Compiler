@@ -1,0 +1,22 @@
+// TEST: Valid - Simple arithmetic operations and variable declarations
+// EXPECTED: Should compile successfully and generate TAC
+
+int main() {
+    int x;
+    int y;
+    int sum;
+    int diff;
+    int prod;
+    int quot;
+    int result;
+    
+    x = 10;
+    y = 20;
+    sum = x + y;
+    diff = x - y;
+    prod = x * y;
+    quot = y / x;
+    result = (x + y) * (diff - 5);
+    
+    return result;
+}

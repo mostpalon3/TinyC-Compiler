@@ -1,0 +1,6 @@
+/* GROUP 1 TEST: Program and Declarations */
+
+int x;
+float y;
+int arr[10];
+char c;

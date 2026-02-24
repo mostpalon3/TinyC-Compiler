@@ -1,0 +1,11 @@
+// TEST: Error - Missing semicolon (syntax error)
+// EXPECTED ERROR: Syntax error near line with missing semicolon
+
+int main() {
+    int x;
+    int y;
+    
+    x = 10
+    y = 20;  // ERROR: missing semicolon on previous line
+    return x + y;
+}

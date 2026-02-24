@@ -1,0 +1,30 @@
+/* TEST 4: Complete Symbol Table Test
+ * Tests: globals, functions, parameters, nested scopes, arrays
+ */
+
+int global_x;
+int global_arr[10];
+
+int add(int a, int b) {
+    int result;
+    result = a + b;
+    return result;
+}
+
+int main(void) {
+    int local_x;
+    int local_y;
+    
+    local_x = 5;
+    local_y = add(local_x, 10);
+    
+    {
+        int block_z;
+        block_z = local_x + local_y;
+        global_x = block_z;
+    }
+    
+    global_arr[0] = global_x;
+    
+    return global_arr[0];
+}

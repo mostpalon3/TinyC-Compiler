@@ -1,0 +1,32 @@
+/*
+ * TEST 5: RETURN TYPE MISMATCH
+ * 
+ * This test demonstrates returning wrong type from function.
+ * 
+ * EXPECTED WARNINGS:
+ * "Warning at line 11: Returning float from function 'getNumber' that returns int"
+ * 
+ * EXPLANATION:
+ * Function 'getNumber' is declared to return int.
+ * When we return 3.14 (a float), semantic analyzer:
+ * 1. Checks expression type (3.14 is TYPE_FLOAT)
+ * 2. Compares with function return type (TYPE_INT)
+ * 3. They're compatible but different, so warns about implicit conversion
+ * 
+ * Also demonstrates:
+ * - Line 6: Correct return (int from int function) - no warning
+ */
+
+int getNumber() {
+    return 3.14;    /* WARNING - returning float from int function */
+}
+
+int getValue() {
+    return 42;      /* OK - returning int from int function */
+}
+
+int main() {
+    int x;
+    x = getNumber();
+    return 0;
+}

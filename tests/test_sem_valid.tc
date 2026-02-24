@@ -1,0 +1,20 @@
+/* TEST 6: Valid code - no errors expected */
+
+int add(int a, int b) {
+    int sum;
+    sum = a + b;
+    return sum;
+}
+
+int main() {
+    int x;
+    int y;
+    int result;
+    
+    x = 10;
+    y = 20;
+    
+    result = add(x, y);
+    
+    return 0;
+}

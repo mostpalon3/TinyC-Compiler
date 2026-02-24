@@ -1,0 +1,10 @@
+/* TEST 3: Type mismatch */
+
+int main() {
+    int x;
+    float y;
+    x = 5;
+    y = 3.14;
+    x = x + y;
+    return 0;
+}

@@ -1,0 +1,26 @@
+/*
+ * TEST 4: FUNCTION CALL ARGUMENT COUNT MISMATCH
+ * 
+ * This test demonstrates calling function with wrong number of arguments.
+ * 
+ * EXPECTED ERROR:
+ * "Error at line 11: Function 'add' expects 2 arguments but got 1"
+ * 
+ * EXPLANATION:
+ * Function 'add' is declared with 2 parameters (int a, int b).
+ * When we call add(5) on line 11, semantic analyzer:
+ * 1. Looks up 'add' in symbol table
+ * 2. Checks param_count (stored as 2)
+ * 3. Compares with actual arg count (1)
+ * 4. Finds mismatch and reports error
+ */
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int main() {
+    int result;
+    result = add(5);     /* ERROR - add needs 2 args, got 1 */
+    return 0;
+}

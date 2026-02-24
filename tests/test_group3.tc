@@ -1,0 +1,28 @@
+/* GROUP 3 TEST: Statements */
+
+int main(void) {
+    int x;
+    int y;
+    
+    x = 5;
+    
+    if (x > 3) {
+        y = 10;
+    }
+    
+    if (x < 10) {
+        y = 20;
+    } else {
+        y = 30;
+    }
+    
+    while (x < 100) {
+        x = x + 1;
+    }
+    
+    for (x = 0; x < 10; x = x + 1) {
+        y = y + x;
+    }
+    
+    return y;
+}

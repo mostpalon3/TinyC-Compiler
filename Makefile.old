@@ -1,0 +1,187 @@
+# Makefile for TinyC Compiler (macOS with Homebrew)
+#
+# This file automates the build process. It will:
+# 1. Run flex on lexer.l to generate lex.yy.c
+# 2. Run bison on parser.y to generate parser.tab.c and parser.tab.h
+# 3. Compile all C files
+# 4. Link everything into the final executable
+#
+# Commands you'll use:
+#   make          - Build the compiler
+#   make clean    - Remove generated files
+#   make test     - Run test programs
+#   make skeleton - Test just lexer + parser skeleton (no other source files)
+
+# ============================================================================
+# MACOS HOMEBREW CONFIGURATION
+# ============================================================================
+# On macOS, use Homebrew's flex library with -ll (not -lfl)
+# The -ll flag links against libl (lex library) which provides yywrap if needed
+
+# Compiler and flags
+CC = gcc
+CFLAGS = -Wall -g -I/opt/homebrew/opt/flex/include -Isrc
+
+# Library paths for macOS Homebrew
+LDFLAGS = -L/opt/homebrew/opt/flex/lib
+LIBS = -ll
+
+# Flex and Bison (use Homebrew versions if available)
+LEX = flex
+YACC = bison -d
+
+# Target executable
+TARGET = tinyc
+
+# Source files
+SOURCES = src/main.c src/ast.c src/symtable.c src/semantic.c src/codegen.c
+
+# Generated files from Flex and Bison
+GENERATED = lex.yy.c parser.tab.c parser.tab.h
+
+# Object files
+OBJECTS = $(SOURCES:.c=.o) lex.yy.o parser.tab.o
+
+# ============================================================================
+# BUILD TARGETS
+# ============================================================================
+
+# Default target
+all: $(TARGET)
+
+# Build the compiler
+$(TARGET): $(OBJECTS)
+	$(CC) $(CFLAGS) $(LDFLAGS) -o $(TARGET) $(OBJECTS) $(LIBS)
+	@echo ""
+	@echo "✓ Build complete!"
+	@echo "  Run with: ./$(TARGET) tests/test1.tc"
+	@echo ""
+
+# ============================================================================
+# FLEX AND BISON GENERATION
+# ============================================================================
+
+# Generate lexer from lexer.l
+lex.yy.c: src/lexer.l
+	@echo "→ Generating lexer with Flex..."
+	$(LEX) src/lexer.l
+	@echo "  ✓ Generated lex.yy.c"
+
+# Generate parser from parser.y
+parser.tab.c parser.tab.h: src/parser.y
+	@echo "→ Generating parser with Bison..."
+	$(YACC) src/parser.y
+	@echo "  ✓ Generated parser.tab.c and parser.tab.h"
+
+# ============================================================================
+# COMPILATION RULES
+# ============================================================================
+
+# Compile C source files
+%.o: %.c
+	@echo "→ Compiling $<..."
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Compile generated lexer (depends on parser header for token definitions)
+lex.yy.o: lex.yy.c parser.tab.h
+	@echo "→ Compiling generated lexer..."
+	$(CC) $(CFLAGS) -c lex.yy.c
+
+# Compile generated parser
+parser.tab.o: parser.tab.c
+	@echo "→ Compiling generated parser..."
+	$(CC) $(CFLAGS) -c parser.tab.c
+
+# ============================================================================
+# TESTING TARGETS
+# ============================================================================
+
+# Test just the lexer and parser skeleton (before implementing full grammar)
+skeleton: lex.yy.c parser.tab.c parser.tab.h
+	@echo ""
+	@echo "════════════════════════════════════════════════════════════"
+	@echo "  Testing Lexer + Parser Skeleton"
+	@echo "════════════════════════════════════════════════════════════"
+	@echo ""
+	@echo "→ Compiling minimal test..."
+	$(CC) $(CFLAGS) $(LDFLAGS) -c lex.yy.c -o lex.yy.o
+	$(CC) $(CFLAGS) $(LDFLAGS) -c parser.tab.c -o parser.tab.o
+	$(CC) $(CFLAGS) $(LDFLAGS) -c src/main.c -o src/main.o
+	$(CC) $(CFLAGS) $(LDFLAGS) -o $(TARGET) src/main.o lex.yy.o parser.tab.o $(LIBS)
+	@echo ""
+	@echo "✓ Skeleton compiled successfully!"
+	@echo ""
+	@echo "→ Testing with empty file..."
+	@touch empty.tc
+	@./$(TARGET) empty.tc || true
+	@rm -f empty.tc
+	@echo ""
+	@echo "If you see 'Parsing successful! (Empty program)' above, "
+	@echo "your lexer and parser are communicating correctly!"
+	@echo ""
+
+# Create an empty test file for testing
+empty.tc:
+	touch empty.tc
+
+# Run full test suite (for when grammar is complete)
+test: $(TARGET)
+	@echo ""
+	@echo "════════════════════════════════════════════════════════════"
+	@echo "  Running TinyC Test Suite"
+	@echo "════════════════════════════════════════════════════════════"
+	@echo ""
+	@echo "→ Running test1.tc..."
+	@./$(TARGET) tests/test1.tc
+	@echo ""
+	@echo "→ Running test2.tc..."
+	@./$(TARGET) tests/test2.tc
+	@echo ""
+
+# ============================================================================
+# CLEANUP
+# ============================================================================
+
+# Clean generated files and object files
+clean:
+	@echo "→ Cleaning generated files..."
+	rm -f $(OBJECTS) $(TARGET)
+	rm -f lex.yy.c parser.tab.c parser.tab.h
+	rm -f src/*.o
+	rm -f empty.tc
+	@echo "✓ Cleaned all generated files"
+
+# Deep clean - remove everything including backup files
+distclean: clean
+	@echo "→ Deep cleaning..."
+	rm -f *~ src/*~ tests/*~
+	rm -f *.o
+	@echo "✓ Deep clean complete"
+
+# ============================================================================
+# PHONY TARGETS (not actual files)
+# ============================================================================
+.PHONY: all clean distclean test skeleton
+
+# ============================================================================
+# HELP TARGET
+# ============================================================================
+help:
+	@echo ""
+	@echo "TinyC Compiler Makefile"
+	@echo "======================="
+	@echo ""
+	@echo "Available targets:"
+	@echo "  make                - Build the complete compiler"
+	@echo "  make skeleton       - Test lexer + parser skeleton only"
+	@echo "  make test           - Build and run test suite"
+	@echo "  make clean          - Remove generated files"
+	@echo "  make distclean      - Deep clean (remove backups too)"
+	@echo "  make help           - Show this help message"
+	@echo ""
+	@echo "For first-time setup:"
+	@echo "  1. Run 'make skeleton' to test lexer/parser communication"
+	@echo "  2. Implement grammar rules in src/parser.y"
+	@echo "  3. Run 'make' to build complete compiler"
+	@echo "  4. Run 'make test' to test with sample programs"
+	@echo ""

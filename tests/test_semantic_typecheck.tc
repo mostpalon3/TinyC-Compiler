@@ -1,0 +1,24 @@
+/*
+ * TEST 3: TYPE MISMATCH IN BINARY OPERATIONS
+ * 
+ * This test demonstrates implicit type conversion in binary operations.
+ * 
+ * EXPECTED WARNING:
+ * "Warning at line 6: Implicit conversion in binary operation '+' between int and float"
+ * "Warning at line 7: Implicit conversion in assignment from float to int"
+ * 
+ * EXPLANATION:
+ * Line 6: Adding int (5) and float (3.14) requires promoting int to float.
+ *         Result is float. This is allowed but we warn user.
+ * Line 7: Assigning float result to int variable 'x' requires conversion
+ *         from float to int (potential data loss), so we warn.
+ * 
+ * This mimics C language behavior: implicit conversions are allowed but
+ * compilers warn about them (especially float→int which loses precision).
+ */
+
+int main() {
+    int x;
+    x = 5 + 3.14;  /* WARNING - int + float requires conversion */
+    return 0;
+}

@@ -1,0 +1,21 @@
+// Test Program 2: Control flow (if and while)
+// Tests conditional statements and loops
+
+int main() {
+    int count;
+    int sum;
+    
+    count = 0;
+    sum = 0;
+    
+    while (count < 10) {
+        sum = sum + count;
+        count = count + 1;
+    }
+    
+    if (sum > 40) {
+        return 1;
+    }
+    
+    return 0;
+}

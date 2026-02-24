@@ -1,0 +1,13 @@
+/* TEST 5: Return type mismatch */
+
+int getNumber() {
+    float x;
+    x = 3.14;
+    return x;
+}
+
+int main() {
+    int y;
+    y = getNumber();
+    return 0;
+}

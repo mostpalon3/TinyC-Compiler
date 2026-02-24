@@ -1,0 +1,29 @@
+/*
+ * TEST 6: ARRAY INDEX MUST BE INTEGER
+ * 
+ * This test demonstrates using non-integer array index.
+ * 
+ * NOTE: This test demonstrates the CONCEPT but may not work fully
+ * because our AST doesn't have explicit NODE_ARRAY_ACCESS yet.
+ * Array subscripting like arr[i] would need to be added to grammar.
+ * 
+ * EXPECTED ERROR (if array access was fully implemented):
+ * "Error at line 7: Array index must be of type int, got float"
+ * 
+ * EXPLANATION:
+ * Arrays in C must be indexed by integers. Using arr[3.14] makes no sense:
+ * - Array indices represent memory offsets
+ * - Can't have 3.14-th element (what's half an element?)
+ * - Must be whole number: 0, 1, 2, 3, ...
+ * 
+ * For now, this is a placeholder showing the concept.
+ * To fully implement: Add array subscript operator to parser and AST.
+ */
+
+int main() {
+    int arr[10];
+    float idx;
+    idx = 3.14;
+    /* arr[idx] = 5;  -- Would trigger error if array access implemented */
+    return 0;
+}

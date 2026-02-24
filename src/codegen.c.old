@@ -1,0 +1,23 @@
+/*
+ * CODE GENERATOR - Implementation
+ * 
+ * This file walks through the AST and generates output code.
+ * 
+ * Process:
+ * 1. Traverse the AST (usually depth-first)
+ * 2. For each node, emit appropriate instructions
+ * 3. Handle registers/memory allocation
+ * 4. Manage labels for jumps (if/while statements)
+ * 
+ * Example: For the AST of "x = 2 + 3", you might generate:
+ *   MOV R1, 2      ; Load 2 into register R1
+ *   MOV R2, 3      ; Load 3 into register R2
+ *   ADD R1, R2     ; Add R2 to R1
+ *   STORE R1, x    ; Store result in variable x
+ */
+
+#include "codegen.h"
+#include <stdio.h>
+#include <stdlib.h>
+
+/* Code generation implementation will go here */

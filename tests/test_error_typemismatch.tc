@@ -1,0 +1,12 @@
+// TEST: Error - Type mismatch in function call
+// EXPECTED ERROR: "Semantic error: Function 'add' expects 2 arguments but 3 given"
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int main() {
+    int result;
+    result = add(5, 10, 15);  // ERROR: add takes 2 params, not 3
+    return result;
+}

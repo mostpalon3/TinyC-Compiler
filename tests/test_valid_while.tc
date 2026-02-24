@@ -1,0 +1,17 @@
+// TEST: Valid - While loop with counter
+// EXPECTED: Should compile successfully with loop labels
+
+int main() {
+    int counter;
+    int sum;
+    
+    counter = 0;
+    sum = 0;
+    
+    while (counter < 10) {
+        sum = sum + counter;
+        counter = counter + 1;
+    }
+    
+    return sum;
+}

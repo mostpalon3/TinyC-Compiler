@@ -1,0 +1,97 @@
+# TinyC Compiler - Git Ignore File
+
+# Compiled executable
+tinyc
+a.out
+
+# Object files
+*.o
+*.obj
+
+# Generated lexer and parser files
+src/lexer.c
+src/parser.c
+src/parser.h
+src/parser.output
+
+# Static libraries
+*.a
+*.lib
+
+# Shared libraries
+*.so
+*.dylib
+*.dll
+
+# Debug files
+*.dSYM/
+*.su
+*.idb
+*.pdb
+
+# Preprocessor output
+*.i
+*.s
+
+# Temporary files
+*~
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# Test output files
+*.tac
+tests/*.out
+tests/*.tac
+
+# Editor backup files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*#
+.#*
+
+# macOS specific
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux specific
+.directory
+
+# Core dumps
+core
+core.*
+
+# AddressSanitizer output
+*.asan
+
+# Valgrind output
+*.valgrind
+vgcore.*
+
+# Build directories
+build/
+bin/
+obj/
+
+# Coverage files
+*.gcov
+*.gcda
+*.gcno
+coverage/
+
+# CMake (if you switch to CMake later)
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+
+# Log files
+*.log
+
+# Backup files from failed edits
+*.orig

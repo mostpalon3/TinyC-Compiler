@@ -1,0 +1,10 @@
+int x;
+int y;
+
+int main() {
+    x = 5 + 3;
+    if (x > y) {
+        return x;
+    }
+    return 0;
+}

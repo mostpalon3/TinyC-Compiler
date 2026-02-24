@@ -1,0 +1,13 @@
+/* TEST 4: Function argument count mismatch */
+
+int add(int a, int b) {
+    int result;
+    result = a + b;
+    return result;
+}
+
+int main() {
+    int x;
+    x = add(5);
+    return 0;
+}

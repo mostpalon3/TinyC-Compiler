@@ -1,0 +1,11 @@
+// TEST: Error - Mismatched braces
+// EXPECTED ERROR: Syntax error - unexpected end of file or missing '}'
+
+int main() {
+    int x;
+    int y;
+    
+    x = 10;
+    if (x > 5) {
+        y = 20;
+    // ERROR: missing closing brace for main function

@@ -1,0 +1,11 @@
+/* Simple function test */
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int main(void) {
+    int x;
+    x = add(3, 5);
+    return 0;
+}

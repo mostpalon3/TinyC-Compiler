@@ -1,0 +1,55 @@
+/*
+ * TEST 7: COMPREHENSIVE SEMANTIC CHECKS
+ * 
+ * This test demonstrates ALL semantic checks working together on valid code.
+ * No errors or warnings should be reported!
+ * 
+ * TESTS:
+ * 1. All variables declared before use ✓
+ * 2. No redeclarations ✓
+ * 3. Type consistency in operations ✓
+ * 4. Correct function call arguments ✓
+ * 5. Correct return types ✓
+ * 
+ * EXPECTED OUTPUT:
+ * "Semantic Analysis Complete:"
+ * "  Errors: 0"
+ * "  Warnings: 0"
+ * "✅ Semantic analysis passed with no errors or warnings"
+ */
+
+/* Function with correct types */
+int add(int a, int b) {
+    int sum;
+    sum = a + b;
+    return sum;      /* Correct: returning int from int function */
+}
+
+/* Function with no return value */
+void printValue(int x) {
+    /* In real TinyC, we'd have print statement */
+    return;          /* Correct: void return from void function */
+}
+
+int main() {
+    int x;
+    int y;
+    int result;
+    float pi;
+    
+    /* Correct assignments */
+    x = 10;
+    y = 20;
+    pi = 3.14;
+    
+    /* Correct operations - matching types */
+    result = x + y;          /* int + int = int */
+    pi = pi + 0.1;           /* float + float = float */
+    
+    /* Correct function calls */
+    result = add(x, y);      /* Correct: 2 args, both int */
+    printValue(result);      /* Correct: 1 arg, int */
+    
+    /* Correct return */
+    return 0;                /* Correct: returning int from int function */
+}

@@ -1,0 +1,9 @@
+/* TEST 2: Undeclared Variable Error  
+ * This should fail with error: Undeclared identifier 'y'
+ */
+
+int main(void) {
+    int x;
+    x = 5;
+    return y;  /* ERROR: y not declared! */
+}

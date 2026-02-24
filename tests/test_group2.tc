@@ -1,0 +1,13 @@
+/* GROUP 2 TEST: Function Definitions */
+
+int add(int a, int b) {
+    return a + b;
+}
+
+void greet(void) {
+    return;
+}
+
+float multiply(float x, float y, float z) {
+    return x * y * z;
+}

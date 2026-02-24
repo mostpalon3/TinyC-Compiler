@@ -1,0 +1,15 @@
+// TEST: Valid - Recursive factorial function
+// EXPECTED: Should compile successfully with recursive call
+
+int factorial(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+int main() {
+    int result;
+    result = factorial(5);
+    return result;
+}

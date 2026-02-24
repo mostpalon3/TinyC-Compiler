@@ -1,0 +1,20 @@
+/*
+ * TEST 1: UNDECLARED VARIABLE USAGE
+ * 
+ * This test demonstrates using a variable that was never declared.
+ * 
+ * EXPECTED ERROR:
+ * "Error at line 6: Undeclared identifier 'y'"
+ * 
+ * EXPLANATION:
+ * Variable 'x' is declared on line 5, but 'y' is never declared.
+ * When semantic analyzer sees y = 20, it looks up 'y' in symbol table
+ * and finds nothing, triggering an undeclared identifier error.
+ */
+
+int main() {
+    int x;
+    x = 10;    /* OK - x was declared */
+    y = 20;    /* ERROR - y was never declared */
+    return 0;
+}

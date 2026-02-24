@@ -1,0 +1,4 @@
+/* Simple test with just global vars */
+
+int x;
+float y;

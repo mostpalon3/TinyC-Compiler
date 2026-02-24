@@ -1,0 +1,20 @@
+/* TEST 3: Scope Shadowing - SHOULD SUCCEED
+ * Inner x shadows outer x (this is legal!)
+ */
+
+int x;  /* Global x */
+
+int main(void) {
+    int x;  /* Local x - shadows global */
+    int y;
+    
+    x = 10;
+    y = 20;
+    
+    {
+        int x;  /* Block's x - shadows main's x */
+        x = 30;
+    }
+    
+    return x;  /* Returns 10 (main's x) */
+}

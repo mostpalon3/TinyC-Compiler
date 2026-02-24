@@ -1,0 +1,28 @@
+// TEST: Valid - Nested if-else statements
+// EXPECTED: Should compile successfully with proper label generation
+
+int main() {
+    int x;
+    int y;
+    int result;
+    
+    x = 10;
+    y = 20;
+    result = 0;
+    
+    if (x < y) {
+        if (x > 5) {
+            result = 1;
+        } else {
+            result = 2;
+        }
+    } else {
+        if (y > 15) {
+            result = 3;
+        } else {
+            result = 4;
+        }
+    }
+    
+    return result;
+}

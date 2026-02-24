@@ -1,0 +1,22 @@
+/*
+ * TEST 2: REDECLARATION IN SAME SCOPE
+ * 
+ * This test demonstrates declaring the same variable twice in same scope.
+ * 
+ * EXPECTED ERROR:
+ * "Error at line 7: Variable 'x' already declared in this scope at line 5"
+ * 
+ * EXPLANATION:
+ * Variable 'x' is declared on line 5. When we try to declare it again
+ * on line 7 in the same scope, semantic analyzer checks current scope
+ * and finds 'x' already exists, triggering redeclaration error.
+ * 
+ * NOTE: Shadowing in different scopes is OK (not tested here).
+ */
+
+int main() {
+    int x;     /* First declaration of x */
+    x = 10;
+    int x;     /* ERROR - x already declared in this scope */
+    return 0;
+}

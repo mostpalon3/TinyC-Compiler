@@ -1,0 +1,21 @@
+// TEST: Valid - Function with parameters and return value
+// EXPECTED: Should compile successfully with PARAM and CALL instructions
+
+int add(int a, int b) {
+    int result;
+    result = a + b;
+    return result;
+}
+
+int multiply(int x, int y) {
+    return x * y;
+}
+
+int main() {
+    int sum;
+    int product;
+    
+    sum = add(5, 10);
+    product = multiply(sum, 2);
+    return product;
+}

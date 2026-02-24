@@ -1,0 +1,8 @@
+/* TEST 1: Undeclared variable */
+
+int main() {
+    int x;
+    x = 10;
+    z = 5;
+    return 0;
+}

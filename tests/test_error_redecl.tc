@@ -1,0 +1,9 @@
+// TEST: Error - Variable redeclaration in same scope
+// EXPECTED ERROR: "Semantic error: Redeclaration of 'x'"
+
+int main() {
+    int x;
+    int x;  // ERROR: x already declared in this scope
+    x = 10;
+    return x;
+}

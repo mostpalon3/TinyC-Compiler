@@ -1,0 +1,29 @@
+/* GROUP 4 TEST: Expressions */
+
+int compute(void) {
+    int a;
+    int b;
+    int result;
+    int arr[5];
+    
+    a = 10;
+    b = 20;
+    
+    result = a + b * 2;
+    result = (a + b) * 2;
+    result = -a + b;
+    result = !a || b && a;
+    result = a == b;
+    result = a != b;
+    result = a < b;
+    result = a <= b;
+    result = a > b;
+    result = a >= b;
+    
+    arr[0] = 42;
+    result = arr[0];
+    
+    result = compute();
+    
+    return result;
+}

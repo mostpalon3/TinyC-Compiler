@@ -1,0 +1,11 @@
+// TEST: Error - Undeclared variable usage
+// EXPECTED ERROR: "Error: Undeclared identifier 'undeclared_var'"
+
+int main() {
+    int x;
+    int y;
+    
+    x = 10;
+    y = x + undeclared_var;  // ERROR: undeclared_var not declared
+    return y;
+}

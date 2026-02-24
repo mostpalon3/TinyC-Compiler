@@ -1,0 +1,5 @@
+/* Minimal parameter test */
+
+int test(int n) {
+    return n;
+}

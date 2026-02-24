@@ -1,0 +1,6 @@
+/* TEST 1: Redeclaration Error
+ * This should fail with error: Variable 'x' already declared
+ */
+
+int x;
+int x;  /* ERROR: redeclaration! */
