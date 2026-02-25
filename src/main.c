@@ -37,6 +37,8 @@
 #include "semantic.h"
 #include "codegen.h"
 
+extern char *token_log_buf;
+
 /* ============================================================================
  * EXTERNAL DECLARATIONS FROM FLEX/BISON
  * ============================================================================ */
@@ -181,13 +183,21 @@ int main(int argc, char **argv) {
     }
     
     printf("        ✓ Parsing successful! AST built.\n\n");
-    
-    /* Optionally print AST for debugging */
-    #ifdef DEBUG_AST
-    printf("=== Abstract Syntax Tree ===\n");
+
+    /* Print token log */
+    printf("\n=== TOKENS ===\n\n");
+    printf("%-14s  %-24s  %s\n", "TOKEN", "VALUE", "LOCATION");
+    printf("%-14s  %-24s  %s\n", "--------------", "------------------------", "--------");
+    if (token_log_buf && token_log_buf[0]) {
+        printf("%s", token_log_buf);
+    } else {
+        printf("(no tokens)\n");
+    }
+
+    /* Always print AST */
+    printf("\n=== AST ===\n\n");
     print_ast(ast_root, 0);
     printf("\n");
-    #endif
     
     /* ========================================================================
      * PHASE 5: SEMANTIC ANALYSIS

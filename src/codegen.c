@@ -119,9 +119,14 @@ char* gen_expr(TACCode *code, ASTNode *node) {
                 case '-':  emit(code, TAC_SUB, left, right, result); break;
                 case '*':  emit(code, TAC_MUL, left, right, result); break;
                 case '/':  emit(code, TAC_DIV, left, right, result); break;
-                case '<':  emit(code, TAC_LT, left, right, result); break;
-                case '>':  emit(code, TAC_GT, left, right, result); break;
-                /* For <=, >=, ==, !=, &&, || we'd need multi-char handling */
+                case '<':  emit(code, TAC_LT,  left, right, result); break;
+                case '>':  emit(code, TAC_GT,  left, right, result); break;
+                case 'l':  emit(code, TAC_LE,  left, right, result); break; /* <= */
+                case 'g':  emit(code, TAC_GE,  left, right, result); break; /* >= */
+                case 'e':  emit(code, TAC_EQ,  left, right, result); break; /* == */
+                case 'n':  emit(code, TAC_NE,  left, right, result); break; /* != */
+                case '&':  emit(code, TAC_AND, left, right, result); break; /* && */
+                case '|':  emit(code, TAC_OR,  left, right, result); break; /* || */
                 default:
                     fprintf(stderr, "Unknown binary operator: %c\n", node->data.op);
                     break;
@@ -351,7 +356,7 @@ const char* tac_op_to_string(TACOp op) {
 }
 
 void print_tac(TACCode *code) {
-    printf("\n=== THREE-ADDRESS CODE ===\n\n");
+    printf("\n=== TAC ===\n\n");
     
     TACInstruction *inst = code->head;
     int line_num = 1;
@@ -425,5 +430,4 @@ void print_tac(TACCode *code) {
         inst = inst->next;
     }
     
-    printf("\n=== END TAC ===\n");
 }
