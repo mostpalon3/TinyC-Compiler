@@ -44,4 +44,19 @@ void gen_program(TACCode *code, ASTNode *root);
 void print_tac(TACCode *code);
 const char* tac_op_to_string(TACOp op);
 
+/*
+ * generate_c_code — translate TAC into a compilable C source file.
+ *
+ *   code    : the TAC produced by gen_program()
+ *   root    : the AST root — needed to look up function signatures
+ *   outfile : path to write the .c file, e.g. "./output.c"
+ *
+ * Returns 0 on success, 1 on error.
+ *
+ * The generated file wraps the user's main() as _tinyc_main() and
+ * provides a real main() that prints the return value:
+ *   int main(void) { int r = _tinyc_main(); printf("%d\n", r); return r; }
+ */
+int generate_c_code(TACCode *code, ASTNode *root, const char *outfile);
+
 #endif
